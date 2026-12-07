@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **`config/deploy.yml` reads the production host from `PRODUCTION_HOST`.** The server is named once, as an ERB local defaulting to the current host's SSH alias, so a deploy can target another machine (`PRODUCTION_HOST=<alias> kamal deploy`) without editing the file. A source guard, `src/lib/kamal-production-host.test.ts`, fails when a Kamal config names a server literally.
+
 ## [0.12.1] - 2026-07-04
 
 > Adds cookieless web analytics and consolidates every committed config value into `src/lib/site.ts`. The Umami tracker renders only in production builds; identity constants (site origin, GitHub repo/branch, npm package, analytics) now have exactly one home, and a page/component audit removed every remaining hardcoded `mcp-rune/…` URL.

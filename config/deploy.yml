@@ -1,7 +1,12 @@
-# Deployment configuration for dsaenz-prod server
+# Deployment configuration for the production host
+#
+# The server is named once, here: PRODUCTION_HOST overrides it for a
+# deploy against another machine, and the default is the SSH alias of
+# the current production host.
+<% production_host = ENV.fetch("PRODUCTION_HOST", "dsaenz-prod") %>
 #
 # This Astro static site is served by a minimal nginx:alpine container at
-# https://mcp-rune.dev/. It shares the dsaenz-prod droplet with the
+# https://mcp-rune.dev/. It shares the production host with the
 # engineer / identity / redirect services but lives on its own apex domain
 # rather than a *.dsaenz.dev subdomain (kamal-proxy still provisions a
 # per-host Let's Encrypt cert via HTTP-01 the same way).
@@ -12,7 +17,7 @@
 # vendor/mcp-rune git submodule (github.com:mcp-rune/mcp-rune), which
 # kamal populates automatically via `git clone --recurse-submodules`.
 #
-# Usage (dsaenz-prod is already bootstrapped by ~/Code/engineer's kamal
+# Usage (the production host is already bootstrapped by ~/Code/engineer's kamal
 # setup — docker + kamal-proxy are running and the registry is logged in,
 # so adding this service is just a deploy):
 #
@@ -27,7 +32,7 @@ image: dsaenztagarro/mcp-rune-site
 
 servers:
   web:
-    - dsaenz-prod
+    - <%= production_host %>
 
 proxy:
   app_port: 80

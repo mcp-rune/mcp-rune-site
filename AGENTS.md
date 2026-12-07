@@ -15,7 +15,7 @@ Node 20+. There is no test suite and no linter wired up — `npm run build` (whi
 
 ## Deployment
 
-Kamal + Docker. `config/deploy.yml` builds a multi-stage image (Node 20 builder → nginx:alpine) and pushes to `dsaenztagarro/mcp-rune-site`, served at `https://mcp-rune.dev/` from the `dsaenz-prod` droplet. Run `kamal deploy`; `kamal app logs` tails nginx. The Docker build requires the submodule to be present in the build context (see below) — the build clones with `--recurse-submodules` automatically when Kamal does it on the server, but local Docker builds need the submodule populated first.
+Kamal + Docker. `config/deploy.yml` builds a multi-stage image (Node 20 builder → nginx:alpine) and pushes to `dsaenztagarro/mcp-rune-site`, served at `https://mcp-rune.dev/` from the production host, which `config/deploy.yml` reads from `PRODUCTION_HOST` (defaulting to the current server's SSH alias). Run `kamal deploy`; `kamal app logs` tails nginx. The Docker build requires the submodule to be present in the build context (see below) — the build clones with `--recurse-submodules` automatically when Kamal does it on the server, but local Docker builds need the submodule populated first.
 
 ## Architecture
 
