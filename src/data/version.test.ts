@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { minorOf } from './version';
 
 describe('minorOf', () => {
-  it('keeps the major and minor of a version and drops the patch and pre-release', () => {
+  it('pins the minor of the version the site is built against, whatever its patch or pre-release', () => {
     expect(minorOf('0.108.0')).toBe('0.108');
     expect(minorOf('0.108.3')).toBe('0.108');
     expect(minorOf('1.2.0-rc.1')).toBe('1.2');
