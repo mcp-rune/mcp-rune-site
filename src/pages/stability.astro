@@ -1,0 +1,174 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopNav from '../components/TopNav.astro';
+import Footer from '../components/Footer.astro';
+import { MCP_RUNE_MINOR, MCP_RUNE_PIN, MCP_RUNE_VERSION } from '../data/version';
+import {
+  NPM_PACKAGE,
+  RUNE_1_0_MILESTONE_URL,
+  RUNE_CHANGELOG_URL,
+  RUNE_SECURITY_URL,
+  RUNE_STABILITY_TIERS_URL,
+  RUNE_VERSIONING_POLICY_URL,
+} from '../lib/site';
+---
+<BaseLayout
+  title="Stability & versioning · mcp-rune"
+  description={`${NPM_PACKAGE} is pre-1.0: any release may carry a breaking change, and in practice breaks ship in minor releases under a BREAKING changelog entry. Pin an exact version to take every change only when you choose.`}
+>
+  <TopNav active="stability" />
+  <main>
+    <section class="st-hero">
+      <div class="st-hero-glow" aria-hidden="true" />
+      <div class="st-hero-inner">
+        <p class="st-eyebrow">
+          <span class="st-eyebrow-rule" aria-hidden="true" />
+          <span>STABILITY · v{MCP_RUNE_VERSION}</span>
+        </p>
+        <h1 class="pr-display st-title">
+          Stability &amp; versioning.<br />
+          <span class="st-title-muted">Pre-1.0, and stabilizing toward 1.0.</span>
+        </h1>
+        <p class="st-lede">
+          <code class="pr-mono">{NPM_PACKAGE}</code> is at <strong>{MCP_RUNE_VERSION}</strong>.
+          Its API still changes: until 1.0.0 any release may carry a breaking change, and in practice breaks ship in minor releases under a BREAKING changelog entry.
+          This page says how to choose when those changes reach you, which releases get fixes, and how to follow the road to 1.0.
+        </p>
+      </div>
+    </section>
+
+    <div class="pr-wrap st-body">
+      <div class="docs-prose">
+        <h2 id="current-phase">Where it stands: pre-1.0</h2>
+        <p>
+          Until 1.0.0 is tagged, any release may carry a breaking change to any part of the API, and the <a href={RUNE_CHANGELOG_URL}>changelog</a> names each break.
+          In practice breaking changes ship in minor releases ({MCP_RUNE_MINOR} to the next), each under a <strong>BREAKING</strong> entry with its migration.
+          A security fix can still change a default behaviour in a patch release, as 0.107.1 did when <code>HttpServer</code> began refusing requests from origins it does not allow.
+        </p>
+
+        <h2 id="pinning">Pin to choose when you upgrade</h2>
+        <p>
+          Pin <code>{MCP_RUNE_PIN}</code> to stay on the releases of {MCP_RUNE_MINOR}:
+        </p>
+        <pre><code>npm i {NPM_PACKAGE}@{MCP_RUNE_PIN}</code></pre>
+        <p>
+          For a 0.x version, npm's default caret range (<code>^{MCP_RUNE_VERSION}</code>) already stops at the next minor; <code>{MCP_RUNE_PIN}</code> says the same thing explicitly.
+          It keeps out the next minor, where breaking changes ship in practice, but it still takes the patch releases of {MCP_RUNE_MINOR}, and a patch may change a default to fix a security issue.
+          Only an exact pin takes no change until you move it:
+        </p>
+        <pre><code>npm i --save-exact {NPM_PACKAGE}@{MCP_RUNE_VERSION}</code></pre>
+        <p>
+          Move one release at a time, and read its entry in the <a href={RUNE_CHANGELOG_URL}>changelog</a> before you do.
+        </p>
+
+        <h2 id="supported-versions">Supported versions</h2>
+        <p>Fixes reach the latest minor, and security fixes the minor before it:</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Version</th><th scope="col">Supported</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Latest minor ({MCP_RUNE_MINOR})</th><td>Yes</td></tr>
+            <tr><th scope="row">Previous minor</th><td>Security fixes only</td></tr>
+            <tr><th scope="row">Older</th><td>No</td></tr>
+          </tbody>
+        </table>
+        <p>The framework's <a href={RUNE_SECURITY_URL}>security policy</a> is the source of this window, and says how to report a vulnerability.</p>
+
+        <h2 id="stability-tiers">Stability tiers</h2>
+        <p>Every export of the package sits in a tier, which says what an upgrade may change:</p>
+        <ul>
+          <li><strong>Stable.</strong> Every public subpath of the package, and nearly every symbol in it.</li>
+          <li><strong>Experimental.</strong> A short, named list of symbols inside stable subpaths, each tagged <code>@experimental</code> with its reason: most follow an MCP revision that was only just introduced. From 1.0.0 they may still break in a minor release, never in a patch.</li>
+          <li><strong>Internal.</strong> Anything the package's exports do not reach, and members named with a leading underscore or tagged <code>@internal</code>. They change in any release without a note.</li>
+        </ul>
+        <p>
+          The framework declares the tier of every subpath and lists each experimental symbol in <a href={RUNE_STABILITY_TIERS_URL}>its stability-tiers module</a>.
+          The <a href="/docs/subpath-imports#stability-tiers">stability tiers section of the subpath imports guide</a> says what each tier promises and how a symbol moves between them.
+        </p>
+
+        <h2 id="from-1-0">From 1.0.0: strict semantic versioning</h2>
+        <p>
+          From 1.0.0 the package follows <a href="https://semver.org/">Semantic Versioning</a> with no notice period.
+          A breaking change to the stable tier ships only in a major release, and nothing has to be deprecated before it goes; a deprecation, when one is given, is a courtesy the changelog names.
+          Experimental symbols keep their own rule: they may break in a minor release, each break under a BREAKING heading in the changelog with what to do.
+          The <a href={RUNE_VERSIONING_POLICY_URL}>versioning policy</a> also says what counts as a breaking change.
+        </p>
+
+        <h2 id="road-to-1-0">Follow the road to 1.0</h2>
+        <ul>
+          <li>The <a href={RUNE_1_0_MILESTONE_URL}>1.0.0 readiness milestone</a> lists the work that remains before 1.0.0, open and closed.</li>
+          <li>The <a href={RUNE_CHANGELOG_URL}>changelog</a> records every release, and every break in it.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .st-hero {
+    position: relative;
+    overflow: hidden;
+  }
+  .st-hero-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(124, 92, 255, 0.12), transparent 60%);
+    pointer-events: none;
+  }
+  .st-hero-inner {
+    position: relative;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 72px 32px 24px;
+  }
+  .st-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    color: var(--acc-2);
+    letter-spacing: 0.5px;
+  }
+  .st-eyebrow-rule {
+    width: 18px;
+    height: 1px;
+    background: var(--acc);
+  }
+  .st-title {
+    font-size: 64px;
+    margin: 0;
+    max-width: 880px;
+  }
+  .st-title-muted { color: var(--ink-3); }
+  .st-lede {
+    margin: 24px 0 0;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-3);
+    max-width: 720px;
+  }
+  .st-lede strong,
+  .st-lede code { color: var(--ink-2); font-weight: 500; }
+  .st-body { padding-top: 24px; padding-bottom: 96px; }
+  .st-body .docs-prose th[scope='row'] {
+    font-family: inherit;
+    font-size: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+    color: var(--ink-2);
+    background: transparent;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .st-hero-inner { padding: 32px 16px 18px; }
+    .st-title { font-size: 36px; line-height: 1.02; }
+    .st-lede { font-size: 15px; margin-top: 14px; }
+    .st-body { padding-bottom: 64px; }
+  }
+</style>
