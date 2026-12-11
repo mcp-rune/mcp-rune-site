@@ -58,6 +58,12 @@ import { NPM_INSTALL } from '../../lib/site';
       <span class="meta-bar"></span>
       <span class="meta-acc">Ship by lunch</span>
     </div>
+
+    <a href="/stability" class="pr-pill status">
+      <span class="status-phase">0.x ·</span>
+      <span>API stabilizing toward 1.0: read the stability and versioning policy</span>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
   </div>
 </section>
 
@@ -204,6 +210,17 @@ import { NPM_INSTALL } from '../../lib/site';
   .meta-dim { color: var(--ink-3); }
   .meta-acc { color: var(--acc-2); }
 
+  .status {
+    margin-top: 20px;
+    height: auto;
+    min-height: 28px;
+    padding: 4px 12px;
+    color: var(--ink-3);
+  }
+  .status:hover { color: var(--ink-2); border-color: var(--line-2); }
+  .status-phase { color: var(--acc-2); white-space: nowrap; flex-shrink: 0; }
+  .status .arr { font-family: 'Geist Mono', monospace; }
+
   @media (max-width: 768px) {
     .hero-top { padding: 36px 16px 28px; }
     .hero-lockup { margin-bottom: 28px; }
@@ -231,6 +248,8 @@ import { NPM_INSTALL } from '../../lib/site';
       justify-content: center;
     }
     .meta-bar { display: none; }
+
+    .status { border-radius: 14px; text-align: left; }
   }
 </style>
 

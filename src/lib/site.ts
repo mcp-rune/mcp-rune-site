@@ -41,6 +41,11 @@ export const RUNE_DOCS_BLOB_BASE  = `${RUNE_REPO_BLOB_BASE}/docs/guides`;
 export const RUNE_DOCS_EDIT_BASE  = `${RUNE_REPO_URL}/edit/${RUNE_REPO_BRANCH}/docs/guides`;
 export const RUNE_MILESTONES_URL  = `${RUNE_REPO_URL}/milestones`;
 export const RUNE_MILESTONES_NEW_URL = `${RUNE_REPO_URL}/milestones/new`;
+export const RUNE_1_0_MILESTONE_URL  = `${RUNE_REPO_URL}/milestone/3`;
+export const RUNE_CHANGELOG_URL         = `${RUNE_REPO_BLOB_BASE}/CHANGELOG.md`;
+export const RUNE_SECURITY_URL          = `${RUNE_REPO_BLOB_BASE}/SECURITY.md`;
+export const RUNE_VERSIONING_POLICY_URL = `${RUNE_REPO_BLOB_BASE}/CONTRIBUTING.md#versioning-policy`;
+export const RUNE_STABILITY_TIERS_URL   = `${RUNE_REPO_BLOB_BASE}/src/stability-tiers.ts`;
 
 // --- social / contact ---
 export const RUNE_DISCORD  = 'https://discord.gg/fxM2yndabX';
