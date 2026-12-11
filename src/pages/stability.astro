@@ -14,7 +14,7 @@ import {
 ---
 <BaseLayout
   title="Stability & versioning · mcp-rune"
-  description={`${NPM_PACKAGE} is pre-1.0: breaking changes ship in minor releases, each in the changelog with what to do. Pin ${MCP_RUNE_PIN} to choose when you take them.`}
+  description={`${NPM_PACKAGE} is pre-1.0: any release may carry a breaking change, and in practice breaks ship in minor releases under a BREAKING changelog entry. Pin an exact version to take every change only when you choose.`}
 >
   <TopNav active="stability" />
   <main>
@@ -31,7 +31,7 @@ import {
         </h1>
         <p class="st-lede">
           <code class="pr-mono">{NPM_PACKAGE}</code> is at <strong>{MCP_RUNE_VERSION}</strong>.
-          Its API still changes: breaking changes ship in minor releases, and the changelog names each one with what to do.
+          Its API still changes: until 1.0.0 any release may carry a breaking change, and in practice breaks ship in minor releases under a BREAKING changelog entry.
           This page says how to choose when those changes reach you, which releases get fixes, and how to follow the road to 1.0.
         </p>
       </div>
@@ -41,18 +41,24 @@ import {
       <div class="docs-prose">
         <h2 id="current-phase">Where it stands: pre-1.0</h2>
         <p>
-          Until 1.0.0 is tagged, a release may break any part of the API.
-          Breaking changes ship in minor releases ({MCP_RUNE_MINOR} to the next), and each one is listed in the <a href={RUNE_CHANGELOG_URL}>changelog</a> as a <strong>BREAKING</strong> entry that says what to change in your code.
+          Until 1.0.0 is tagged, any release may carry a breaking change to any part of the API, and the <a href={RUNE_CHANGELOG_URL}>changelog</a> names each break.
+          In practice breaking changes ship in minor releases ({MCP_RUNE_MINOR} to the next), each under a <strong>BREAKING</strong> entry with its migration.
+          A security fix can still change a default behaviour in a patch release, as 0.107.1 did when <code>HttpServer</code> began refusing requests from origins it does not allow.
         </p>
 
-        <h2 id="pinning">Pin a minor to choose when you upgrade</h2>
+        <h2 id="pinning">Pin to choose when you upgrade</h2>
         <p>
-          Pin <code>{MCP_RUNE_PIN}</code> to take the patch releases of {MCP_RUNE_MINOR} and nothing newer:
+          Pin <code>{MCP_RUNE_PIN}</code> to stay on the releases of {MCP_RUNE_MINOR}:
         </p>
         <pre><code>npm i {NPM_PACKAGE}@{MCP_RUNE_PIN}</code></pre>
         <p>
           For a 0.x version, npm's default caret range (<code>^{MCP_RUNE_VERSION}</code>) already stops at the next minor; <code>{MCP_RUNE_PIN}</code> says the same thing explicitly.
-          Move one minor at a time, and read that release's BREAKING entries in the <a href={RUNE_CHANGELOG_URL}>changelog</a> before you do.
+          It keeps out the next minor, where breaking changes ship in practice, but it still takes the patch releases of {MCP_RUNE_MINOR}, and a patch may change a default to fix a security issue.
+          Only an exact pin takes no change until you move it:
+        </p>
+        <pre><code>npm i --save-exact {NPM_PACKAGE}@{MCP_RUNE_VERSION}</code></pre>
+        <p>
+          Move one release at a time, and read its entry in the <a href={RUNE_CHANGELOG_URL}>changelog</a> before you do.
         </p>
 
         <h2 id="supported-versions">Supported versions</h2>
@@ -73,7 +79,7 @@ import {
         <p>Every export of the package sits in a tier, which says what an upgrade may change:</p>
         <ul>
           <li><strong>Stable.</strong> Every public subpath of the package, and nearly every symbol in it.</li>
-          <li><strong>Experimental.</strong> A short, named list of symbols inside stable subpaths, each tagged <code>@experimental</code> with its reason: most follow an MCP revision that was only just introduced. They may break in a minor release even after 1.0.0, never in a patch.</li>
+          <li><strong>Experimental.</strong> A short, named list of symbols inside stable subpaths, each tagged <code>@experimental</code> with its reason: most follow an MCP revision that was only just introduced. From 1.0.0 they may still break in a minor release, never in a patch.</li>
           <li><strong>Internal.</strong> Anything the package's exports do not reach, and members named with a leading underscore or tagged <code>@internal</code>. They change in any release without a note.</li>
         </ul>
         <p>
