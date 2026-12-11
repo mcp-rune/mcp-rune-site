@@ -87,6 +87,7 @@ const links: Array<{ label: string; key: NonNullable<Props['active']>; href: str
     font-weight: 500;
     font-size: 15px;
     letter-spacing: -0.01em;
+    white-space: nowrap;
   }
   .version {
     font-family: 'Geist Mono', monospace;
@@ -187,6 +188,10 @@ const links: Array<{ label: string; key: NonNullable<Props['active']>; href: str
     height: 38px;
     font-size: 13px;
     justify-content: center;
+  }
+
+  @media (max-width: 1024px) {
+    .topnav-inner { gap: 16px; }
   }
 
   @media (max-width: 768px) {
