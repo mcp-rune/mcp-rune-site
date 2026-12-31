@@ -12,7 +12,7 @@ const FROM = '01-getting-started/quickstart.md';
 
 describe('resolveDocLink', () => {
   it('maps a cross-section link to a published guide page', () => {
-    expect(resolveDocLink(FROM, '../05-apps/mcp-apps.md')).toEqual({
+    expect(resolveDocLink(FROM, '../05-apps/mcp-apps-arch.md')).toEqual({
       kind: 'site',
       href: '/docs/mcp-apps/',
     });
@@ -73,9 +73,9 @@ describe('remark-doc-links plugin', () => {
   const PATH = '/repo/src/content/guides/01-getting-started/quickstart.md';
 
   it('rewrites a published cross-guide link to its /docs/<slug>/ URL', async () => {
-    const out = await runPlugin('See [MCP apps](../05-apps/mcp-apps.md).', PATH);
+    const out = await runPlugin('See [MCP apps](../05-apps/mcp-apps-arch.md).', PATH);
     expect(out).toContain('/docs/mcp-apps/');
-    expect(out).not.toContain('mcp-apps.md');
+    expect(out).not.toContain('mcp-apps-arch.md');
   });
 
   it('leaves external and absolute links untouched', async () => {

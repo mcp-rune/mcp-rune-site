@@ -33,6 +33,9 @@ export const SOURCE_ONLY: string[] = [
   // The 9 summary-strategy detail pages under one directory.
   '09-retrieval-and-graphrag/summary-strategies/',
 
+  // Chapter index pages are not published; a link to one goes to the file on GitHub.
+  '09-retrieval-and-graphrag/index.md',
+
   // Standalone pages not yet on the site.
   '11-reference/database-setup.md',
 ];
